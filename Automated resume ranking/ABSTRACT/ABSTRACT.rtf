@@ -1,0 +1,73 @@
+{\rtf1\ansi\deff0\nouicompat{\fonttbl{\f0\fnil\fcharset0 Calibri;}{\f1\fnil\fcharset0 Times New Roman;}{\f2\fnil Times New Roman;}}
+{\*\generator Riched20 10.0.19041}\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\f0\fs22\lang9\par
+\b\f1\fs28                                                ABSTRACT\par
+\par
+
+\pard\sa160\sl360\slmult1\qj\b0\fs24 This paper presents an AI-driven resume-ranking web application tailored to enhance large-scale job recruitment processes by leveraging cutting-edge deep learning and natural language processing (NLP) techniques. The system integrates multiple advanced models, including YOLOv9 for layout-aware segment detection, EasyOCR for high-accuracy text recognition, GLiNER for named entity recognition, and a fine-tuned multilingual BERT (mBERT) model for text classification. These components operate in tandem to extract and semantically interpret candidate information from resumes submitted in various formats such as PDF and DOCX. A custom dataset was developed specifically for training the object detection model, where YOLOv9 achieved a superior mean Average Precision (mAP) of 0.84. For semantic matching, the system adopts a hybrid approach combining dense vector similarity via gte-large-en-v1.5 embeddings and cosine similarity, alongside BM25-based keyword matching for relevance scoring. This dual strategy ensures accurate and contextually aware resume-to-job matching. The user-friendly web application allows HR professionals to upload resumes, define job criteria, and receive ranked results, thereby significantly reducing manual effort. Despite challenges in text extraction from irregular layouts and zero-shot NER limitations, the system exhibits robust performance, showcasing the promise of AI-powered recruitment tools in automating and improving candidate selection.\par
+\par
+
+\pard\sa160\sl259\slmult0\b\fs28 Existing System :\par
+
+\pard\sa160\sl360\slmult1\qj\b0\fs24 Traditional resume ranking systems typically rely on keyword-based matching techniques, rule-based filtering, and basic natural language processing methods to evaluate and rank candidate resumes against job descriptions. These systems often use simple text extraction tools to convert PDF resumes into raw text and then attempt to identify the presence of predefined keywords related to the job role. The ranking is generally computed by counting keyword occurrences or matching them to a manually constructed ontology or skill set. While this method can work to a limited extent for structured resumes with standardized formatting, it falls short when dealing with the wide variety of resume formats commonly encountered in real-world recruitment. Unstructured or visually complex resumes, such as those with multiple columns, graphics, or non-standard sectioning, are particularly problematic, as conventional systems struggle to accurately parse and interpret the content. Furthermore, keyword matching lacks semantic understanding, meaning it fails to account for synonyms, contextual relevance, or the actual competence reflected by the presence of a term. As a result, many potentially qualified candidates are overlooked due to mismatches in wording, while irrelevant resumes may be ranked higher simply because they contain more matching terms. Additionally, these legacy systems offer limited adaptability and customization, making them inefficient for recruitment scenarios that require deep contextual analysis or tailored evaluation criteria. Overall, while traditional systems are easy to deploy and computationally inexpensive, they are not sufficiently accurate or intelligent to meet the growing demands of modern, data-driven recruitment processes.\par
+\b Disadvantages:\par
+\b0 1.Lack of Semantic Understanding:\par
+Existing systems rely heavily on exact keyword matching and do not understand the semantic meaning of words, leading to inaccurate resume-job matches. Synonyms or relevant skills phrased differently may be ignored.\par
+\par
+2.Poor Handling of Unstructured Formats:\par
+Resumes come in various formats and layouts, including multi-column designs, infographics, and embedded tables. Traditional systems often fail to parse such structures accurately, leading to data loss or misinterpretation.\par
+\par
+3. Inability to Identify Contextual Relevance:\par
+Keyword-based methods cannot differentiate between superficial keyword presence and actual demonstrated expertise. A resume that merely lists keywords without real context may score higher than a genuinely qualified one.\par
+\par
+4.Static and Non-Adaptive:\par
+These systems lack the flexibility to adapt to different job descriptions or domain-specific requirements. Customization is limited, and manually updating keyword libraries is inefficient.\par
+\par
+5. Low Accuracy and Recall:\par
+Many relevant resumes are missed (low recall), and irrelevant ones may be ranked higher (low precision) due to the simplistic ranking mechanism based purely on keyword frequency.\par
+\par
+6. No Support for Deep Candidate Insights:\par
+Traditional systems do not perform deeper analysis such as entity recognition, skill-level inference, or experience validation, which are critical for effective candidate assessment.\par
+\par
+7. Limited Multilingual Support:\par
+Most existing systems are designed for English and struggle with resumes written in other languages or containing code-switched content.\par
+\par
+8.Manual Effort and Bias Risk:\par
+Often, significant manual intervention is required to validate results. This can introduce human bias and reduce the efficiency gains the system is intended to provide.\par
+\b\fs28 proposed system:\par
+\b0\fs24 The proposed system introduces an intelligent, deep learning\f2\endash\f1 based web application designed to revolutionize the resume ranking process by integrating multiple state-of-the-art AI technologies. Unlike traditional keyword-based systems, this solution uses YOLOv9, a cutting-edge object detection model, fine-tuned on a custom-built dataset specifically curated for diverse resume layouts, enabling precise segmentation of sections such as education, experience, and skills. Following segmentation, EasyOCR is employed for robust and accurate text recognition from segmented regions, ensuring consistent extraction of content even from complex or unconventional resume formats. The extracted text is then passed through mBERT (multilingual BERT) fine-tuned for job-related classification tasks, enabling the system to categorize content into relevant job fields regardless of language or phrasing differences. To further enhance understanding, GLiNER, a powerful named entity recognition (NER) model integrated with regular expressions, is used to detect and extract important entities like degrees, skills, and locations. The system adopts a hybrid resume-to-job matching strategy that combines semantic similarity using the GTE-large embedding model with cosine similarity to capture contextual relevance, and BM25 for traditional keyword matching. This dual strategy ensures high precision and recall in ranking resumes based on both textual relevance and semantic alignment with job descriptions. The user-friendly web interface allows HR professionals to easily upload resumes in bulk, input job descriptions, and receive a ranked list of candidates complete with detailed metadata like email, extracted skills, and predicted job match confidence. \par
+\b Advantages:\b0\par
+1. High Accuracy in Resume Parsing:\par
+By using YOLOv9 for layout segmentation and EasyOCR for text extraction, the system achieves superior accuracy in parsing resumes, even when they have complex layouts, multi-column formats, or embedded tables.\par
+\par
+2. Deep Semantic Matching:\par
+Instead of relying solely on keywords, the system incorporates semantic embedding models (gte-large-en-v1.5) and cosine similarity, which enable understanding of contextual relationships between job descriptions and resumes. This improves the quality of matches significantly.\par
+\par
+3. Robust Named Entity Recognition (NER):\par
+The integration of GLiNER with regular expressions allows for highly effective identification of entities like degrees, skills, job roles, and organizations, leading to better candidate profiling.\par
+\par
+4. Support for Multilingual and Multi-domain Inputs:\par
+With mBERT fine-tuned for classification, the system supports resumes in multiple languages and adapts easily to different job domains or industries.\par
+\par
+5. Hybrid Matching Approach:\par
+Combining semantic similarity and BM25-based keyword relevance ensures that resumes are ranked both for contextual meaning and exact term relevance, resulting in a more balanced and precise matching.\par
+\par
+6. Custom Dataset for Object Detection:\par
+Training YOLOv9 on a custom dataset tailored for resume structures improves the model\rquote s performance (0.84 mAP), offering better generalization on real-world resumes than pre-trained models.\par
+\par
+7. User-Friendly Interface for HR Teams:\par
+The web application allows seamless uploading of resumes, specification of job descriptions, and clear visualization of ranked results\f2\emdash\f1 reducing manual effort and improving decision-making speed.\par
+\par
+8. Improved Recruitment Efficiency:\par
+Automating the screening process with advanced AI significantly reduces the time, cost, and effort required to identify suitable candidates from large resume pools.\par
+\par
+9. Scalable and Adaptable:\par
+The modular architecture allows for easy updates, scalability across industries, and integration with existing HR systems or APIs.\par
+\par
+10. Transparency and Explainability:\par
+The system extracts and displays relevant metadata like email, skills, and degrees for each candidate, offering HR professionals insights into why a particular resume was ranked highly.\par
+\par
+
+\pard\sa200\sl276\slmult1\b\fs28\par
+}
+ 

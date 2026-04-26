@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Resume</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            transition: transform 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .container:hover {
+            transform: perspective(1000px) rotateX(5deg) rotateY(5deg);
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        label {
+            color: #dbeafc;
+            font-weight: 500;
+            display: block;
+            margin: 15px 0 5px;
+        }
+
+        textarea, input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            margin-top: 5px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+
+        textarea::placeholder {
+            color: #cce3ff;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(to right, #0052D4, #4364F7, #6FB1FC);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            color: #aee5ff;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Upload Resumes for Job Matching</h1>
+
+        <div class="loading" id="loadingMessage">Processing your request...</div>
+
+        {% if error %}
+        <div style="margin-bottom: 15px; padding: 12px; border-radius: 8px; background: rgba(255, 99, 71, 0.2); color: #fff;">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="/upload/" method="POST" enctype="multipart/form-data" onsubmit="showLoading()">
+            {% csrf_token %}
+            
+            <label for="job_description">Job Description:</label>
+            <textarea id="job_description" name="job_description" rows="8" placeholder="Enter the job description here..." required></textarea>
+
+            <label for="resumes">Upload Resumes Folder</label>
+            <input type="file" id="resumes" name="resumes" multiple webkitdirectory required>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        function showLoading() {
+            document.getElementById('loadingMessage').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

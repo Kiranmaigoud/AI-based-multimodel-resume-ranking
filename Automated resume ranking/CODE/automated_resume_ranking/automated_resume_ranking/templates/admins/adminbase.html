@@ -1,0 +1,109 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> AI-based Multimodal Resume Ranking</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap">
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: url("{% static 'background8.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            {% comment %} color: #fff; {% endcomment %}
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.7); /* Transparent background */
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            font-family: "Caveat", cursive;
+            font-weight: normal;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.7); /* Light transparent background */
+            padding: 10px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: #ff5722;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        footer {
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+    </style>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+<header>
+    <h1>AI-based Multimodal Resume Ranking </h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="AdminHome">Home</a></li>
+        <li><a href="userDetails">User Details</a></li>
+
+        <li><a href="{% url 'index' %}">Logout</a></li>
+    </ul>
+</nav>
+
+{% block contents %}
+{% endblock %}
+
+{% comment %} <footer>
+    <p>&copy;  AI-based Multimodal Resume Ranking</p>
+</footer> {% endcomment %}
+
+</body>
+</html>

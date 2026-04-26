@@ -1,0 +1,22 @@
+{% extends 'users/userbase.html' %}
+{% load static %}
+
+{% block contents %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Results</title>
+</head>
+<body>
+    <h1>Training Results</h1>
+    <p><strong>Training Accuracy:</strong> {{ training_accuracy }}</p>
+    <p><strong>Validation Accuracy:</strong> {{ validation_accuracy }}</p>
+    <img src="{{ accuracy_plot_url }}" alt="Training and Validation Accuracy Plot">
+    <img src="{{ loss_plot_url }}" alt="Training and Validation Loss Plot">
+</body>
+</html>
+
+{% endblock %}
